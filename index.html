@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dummy Company | Business Technology Solutions</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#0f172a;
+    --secondary:#1e40af;
+    --accent:#3b82f6;
+    --light:#f8fafc;
+    --border:#e2e8f0;
+    --text:#334155;
+    --success:#16a34a;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:#fff;
+    line-height:1.6;
+}
+
+/* Navigation */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 24px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--secondary);
+}
+
+/* Hero */
+
+.hero{
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a
+    );
+    color:white;
+    padding:100px 20px;
+}
+
+.hero-content{
+    max-width:1200px;
+    margin:auto;
+}
+
+.hero h1{
+    font-size:56px;
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.hero p{
+    font-size:20px;
+    max-width:700px;
+    margin-bottom:35px;
+    opacity:.9;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:white;
+    color:var(--secondary);
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+}
+
+/* Sections */
+
+section{
+    padding:80px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:38px;
+    color:var(--primary);
+}
+
+.section-title p{
+    margin-top:10px;
+    color:#64748b;
+}
+
+/* Stats */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:50px;
+}
+
+.stat-card{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:12px;
+    border:1px solid var(--border);
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.stat-card h3{
+    font-size:34px;
+    color:var(--secondary);
+}
+
+/* Careers */
+
+.jobs{
+    display:grid;
+    gap:25px;
+}
+
+.job-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:30px;
+    transition:.3s;
+    background:white;
+}
+
+.job-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.job-title{
+    font-size:24px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.badges{
+    margin:15px 0;
+}
+
+.badge{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1e40af;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    margin-right:10px;
+}
+
+.job-card ul{
+    margin-top:15px;
+    padding-left:20px;
+}
+
+/* Contact */
+
+.contact-card{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.contact-info{
+    margin-bottom:25px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,textarea{
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:15px;
+}
+
+textarea{
+    min-height:150px;
+}
+
+button{
+    background:var(--secondary);
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+}
+
+button:hover{
+    background:var(--accent);
+}
+
+.success{
+    display:none;
+    color:var(--success);
+    margin-top:15px;
+    font-weight:600;
+}
+
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.contact-panel,
+.form-panel{
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.contact-panel h3,
+.form-panel h3{
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.contact-info{
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.map-placeholder{
+    width:100%;
+    height:300px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--border);
+}
+
+.map-placeholder iframe{
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+@media(max-width:768px){
+
+    .contact-wrapper{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* Footer */
+
+footer{
+    background:var(--primary);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer p{
+    opacity:.8;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:40px;
+}
+
+.nav-container{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">Dummy Company</div>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#careers">Careers</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>Building the Future of Business Technology</h1>
+
+        <p>
+            We help organizations modernize operations through enterprise
+            integrations, business systems innovation, automation,
+            and artificial intelligence solutions.
+        </p>
+
+        <a href="#careers" class="btn btn-primary">
+            Explore Careers
+        </a>
+    </div>
+</header>
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>About Us</h2>
+            <p>Driving innovation since 2010</p>
+        </div>
+
+        <p>
+            Founded in Silicon Valley in 2010, Dummy Company was created with a
+            mission to bridge the gap between business strategy and technology.
+            Over the years, we have become a trusted partner for organizations
+            seeking digital transformation through enterprise integrations,
+            automation, analytics, and AI-powered solutions.
+        </p>
+
+        <br>
+
+        <p>
+            Our team of analysts, engineers, and consultants works closely with
+            clients to streamline operations, improve decision-making, and
+            deliver measurable business outcomes.
+        </p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>500+</h3>
+                <p>Employees</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>1,000+</h3>
+                <p>Clients Served</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>15+</h3>
+                <p>Industries</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>2010</h3>
+                <p>Founded</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="careers" style="background:#f8fafc;">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Career Opportunities</h2>
+            <p>Join our growing team of innovators</p>
+        </div>
+
+        <div class="jobs">
+
+            <div class="job-card">
+                <div class="job-title">Sales Operations Analyst</div>
+
+                <div class="badges">
+                    <span class="badge">Full-Time</span>
+                    <span class="badge">On-Site</span>
+                </div>
+
+                <p>
+                    Support sales leadership through reporting, forecasting,
+                    CRM optimization, and operational analytics.
+                </p>
+
+                <ul>
+                    <li>Salesforce administration and reporting</li>
+                    <li>Revenue forecasting and pipeline analysis</li>
+                    <li>Business process improvement initiatives</li>
+                    <li>Cross-functional collaboration</li>
+                </ul>
+            </div>
+
+            <div class="job-card">
+                <div class="job-title">Workato Integrations Engineer</div>
+
+                <div class="badges">
+                    <span class="badge">Full-Time</span>
+                    <span class="badge">Remote</span>
+                </div>
+
+                <p>
+                    Design and maintain enterprise integrations connecting
+                    CRM, ERP, HRIS, and SaaS platforms.
+                </p>
+
+                <ul>
+                    <li>Workato recipe development</li>
+                    <li>REST APIs and webhooks</li>
+                    <li>Production support and monitoring</li>
+                    <li>Integration architecture design</li>
+                </ul>
+            </div>
+
+            <div class="job-card">
+                <div class="job-title">Business Systems AI Engineer</div>
+
+                <div class="badges">
+                    <span class="badge">Full-Time</span>
+                    <span class="badge">On-Site</span>
+                </div>
+
+                <p>
+                    Develop AI-powered business applications that automate
+                    workflows and enhance enterprise productivity.
+                </p>
+
+                <ul>
+                    <li>LLM and AI solution development</li>
+                    <li>Enterprise system integrations</li>
+                    <li>Automation architecture</li>
+                    <li>Python and API development</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<section id="contact">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>We would love to hear from you</p>
+        </div>
+
+        <div class="contact-wrapper">
+
+            <!-- Headquarters -->
+
+            <div class="contact-panel">
+
+                <h3>Headquarters</h3>
+
+                <div class="contact-info">
+
+                    123 Somewhere Street<br>
+                    San Jose, CA 95113<br>
+                    United States<br><br>
+
+                    Phone: (408) 555-1234<br>
+                    Email: info@dummycompany.com
+                </div>
+
+                <div class="map-placeholder">
+                    <iframe
+                        src="https://maps.google.com/maps?q=San%20Jose%20CA&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+            </div>
+
+            <!-- Contact Form -->
+
+            <div class="form-panel">
+
+                <h3>Send Us a Message</h3>
+
+                <form id="contactForm">
+
+                    <input
+                        type="text"
+                        placeholder="Full Name"
+                        required>
+
+                    <input
+                        type="email"
+                        placeholder="Email Address"
+                        required>
+
+                    <input
+                        type="text"
+                        placeholder="Phone Number">
+
+                    <textarea
+                        placeholder="How can we help?"
+                        required></textarea>
+
+                    <button type="submit">
+                        Submit Message
+                    </button>
+
+                    <div class="success" id="successMsg">
+                        Thank you for contacting us. Our team will reach out shortly.
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>
+        © 2026 Dummy Company. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    document.getElementById("successMsg")
+    .style.display = "block";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
